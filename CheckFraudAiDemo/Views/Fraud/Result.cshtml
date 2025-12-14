@@ -1,0 +1,42 @@
+@model CheckFraudAiDemo.Models.FraudResultViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Assessment Result";
+    string level = (Model.Assessment.RiskLevel ?? "MEDIUM").ToUpperInvariant();
+    string badge = level switch { "LOW" => "success", "HIGH" => "danger", _ => "warning" };
+}
+
+<div class="container mt-4">
+  <h1>Assessment</h1>
+
+  <div class="d-flex gap-3 align-items-center flex-wrap">
+    <span class="badge bg-@badge fs-6">@level RISK</span>
+    <div><b>Score:</b> @Model.Assessment.RiskScore0To100 / 100</div>
+    <div><b>Action:</b> @Model.Assessment.RecommendedAction</div>
+  </div>
+
+  <p class="mt-3">@Model.Assessment.ShortExplanation</p>
+
+  <h3 class="mt-4">Flags</h3>
+  <ul class="list-group">
+    @foreach (var f in Model.Assessment.Flags)
+    {
+      <li class="list-group-item">
+        <b>@f.Type</b> <span class="text-muted">(@f.Severity)</span> — @f.Evidence
+      </li>
+    }
+  </ul>
+
+  <div class="row mt-4">
+    <div class="col-md-6">
+      <h4>Input (sanitized)</h4>
+      <pre class="bg-light p-3 rounded">@JsonSerializer.Serialize(Model.Input, new JsonSerializerOptions { WriteIndented = true })</pre>
+    </div>
+    <div class="col-md-6">
+      <h4>Heuristics</h4>
+      <pre class="bg-light p-3 rounded">@JsonSerializer.Serialize(Model.Heuristics, new JsonSerializerOptions { WriteIndented = true })</pre>
+    </div>
+  </div>
+
+  <a class="btn btn-secondary mt-3" asp-action="Index">Analyze another check</a>
+</div>

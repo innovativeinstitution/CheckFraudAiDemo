@@ -1,0 +1,87 @@
+@model CheckFraudAiDemo.Models.CheckInput
+@{
+    ViewData["Title"] = "Check Fraud AI Demo";
+}
+
+<div class="container mt-4">
+  <h1>🧾 Check Fraud Detection (AI Demo)</h1>
+  <p class="text-muted">.NET 8 MVC + OpenAI Structured Outputs</p>
+
+  <form asp-action="Analyze" method="post" class="row g-3">
+    @Html.AntiForgeryToken()
+
+    <div class="col-md-6">
+      <label class="form-label">Issuer Name</label>
+      <input asp-for="IssuerName" class="form-control" />
+      <span asp-validation-for="IssuerName" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Payee Name</label>
+      <input asp-for="PayeeName" class="form-control" />
+      <span asp-validation-for="PayeeName" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Check Number</label>
+      <input asp-for="CheckNumber" class="form-control" />
+      <span asp-validation-for="CheckNumber" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Routing Number</label>
+      <input asp-for="RoutingNumber" class="form-control" />
+      <span asp-validation-for="RoutingNumber" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Account Last 4</label>
+      <input asp-for="AccountLast4" class="form-control" maxlength="4" />
+      <span asp-validation-for="AccountLast4" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Amount (numeric)</label>
+      <input asp-for="AmountNumeric" class="form-control" />
+      <span asp-validation-for="AmountNumeric" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-8">
+      <label class="form-label">Amount (words)</label>
+      <input asp-for="AmountWords" class="form-control" />
+      <span asp-validation-for="AmountWords" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Check Date</label>
+      <input asp-for="CheckDate" class="form-control" />
+      <span asp-validation-for="CheckDate" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Deposit Channel</label>
+      <select asp-for="DepositChannel" class="form-select">
+        <option>MOBILE</option>
+        <option>TELLER</option>
+        <option>ATM</option>
+        <option>RDC</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Memo (optional)</label>
+      <input asp-for="Memo" class="form-control" />
+    </div>
+
+    <div class="col-12">
+      <button class="btn btn-primary">Analyze Fraud Risk</button>
+    </div>
+  </form>
+
+  <hr />
+  <small class="text-muted">Tip: try lowering AmountNumeric to 250 and compare outputs.</small>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
